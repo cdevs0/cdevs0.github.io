@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الألف الفارقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03030a;--cyan:#00f6ff;--pink:#ff1493;--green:#39ff14;--yellow:#ffe600;--white:#f5f7ff;--muted:#aeb5d2;--card:rgba(10,15,30,.88)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Cairo,"Segoe UI",sans-serif;background:radial-gradient(circle at 15% 20%,rgba(0,246,255,.12),transparent 40%),radial-gradient(circle at 85% 80%,rgba(255,20,147,.12),transparent 40%),linear-gradient(135deg,#020208,#090014,#02030a);color:var(--white);user-select:none}
+.grid{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,246,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,246,255,.04) 1px,transparent 1px);background-size:45px 45px;z-index:0}
+.presentation{position:relative;width:100vw;height:100vh;z-index:1}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 8vw 82px;overflow-y:auto;animation:appear .35s ease-out}
+.slide.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:clamp(2.5rem,6vw,5rem);margin:0 0 12px;text-shadow:0 0 12px var(--cyan),0 0 30px #00f6ff66}
+h2{font-size:clamp(1.8rem,4vw,3rem);margin:0 0 20px;text-shadow:0 0 10px #00f6ff99}
+h3{color:var(--cyan);margin:0 0 10px;font-size:1.25rem}
+p,.lead{max-width:980px;font-size:clamp(1.08rem,1.8vw,1.4rem);line-height:1.9;color:#e2e7ff;margin:9px 0}
+.cyan{color:var(--cyan)}.pink{color:var(--pink)}.green{color:var(--green)}.yellow{color:var(--yellow)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;width:100%;max-width:1120px;margin-top:14px}
+.card{padding:20px;background:var(--card);border:1px solid #00f6ff55;border-radius:16px;box-shadow:0 8px 25px #0006}
+.card p{font-size:1.05rem;margin:0}
+.example{font-family:Amiri,serif;font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.9;color:var(--yellow);background:#0c0a1ccc;border:1px solid #ffe60066;border-radius:16px;padding:18px 28px;max-width:1000px;width:100%;margin:12px auto}
+.note{max-width:900px;margin:16px auto;padding:12px 22px;border-right:4px solid var(--pink);background:#ff14931a;border-radius:0 12px 12px 0;color:#ffd9eb;font-size:1.05rem;line-height:1.8}
+.qa{width:100%;max-width:900px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.question{width:100%;padding:20px 26px;background:#00f6ff0f;border:2px solid #00f6ff88;border-radius:16px;font-size:clamp(1.2rem,2.2vw,1.7rem);font-weight:700;color:var(--cyan)}
+.prompt{color:var(--yellow);background:#ffe60018;border:1px dashed var(--yellow);padding:8px 18px;border-radius:25px}
+.answer{display:none;width:100%;padding:20px 26px;background:#39ff1414;border:2px solid #39ff1499;border-radius:16px;color:var(--green);font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.8}
+.answer.revealed{display:block}
+.pill{display:inline-block;padding:5px 14px;border:1px solid #00f6ff66;border-radius:30px;color:var(--cyan);margin:5px}
+.hud,.number{position:fixed;bottom:22px;z-index:5;background:#02030acc;border:1px solid #00f6ff44;border-radius:24px;padding:7px 15px;color:var(--muted);font-size:.9rem}
+.hud{right:22px}.number{left:22px;font-family:monospace}
+.progress{position:fixed;bottom:0;left:0;width:100%;height:5px;background:#ffffff18;z-index:6}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .25s}
+.controls{position:fixed;top:15px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
+button{font:inherit;color:var(--white);background:#0b1830;border:1px solid #00f6ff88;border-radius:22px;padding:7px 15px;cursor:pointer}
+button:hover{background:#12304a}
+@media(max-width:650px){.slide{padding:48px 5vw 75px}.hud{display:none}.card{padding:15px}.example{padding:12px}}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="controls">
+<button id="prev" aria-label="الشريحة السابقة">السابق ←</button>
+<button id="next" aria-label="الشريحة التالية">التالي →</button>
+</div>
+<main class="presentation" id="presentation">
+<section class="slide active">
+<h1>الألف الفارقة</h1>
+<h2 class="cyan">متى نكتبها؟ ومتى لا نكتبها؟</h2>
+<p>عرض مبسّط في قواعد الإملاء</p>
+<div class="note">إعداد الطالب: <span class="cyan">معاذ</span></div>
+<p class="lead">هدفنا أن نتعرّف إلى الألف التي تأتي بعد واو الجماعة، ونميّزها من الواو الأصلية.</p>
+</section>
+
+<section class="slide">
+<h2>ما الألف الفارقة؟</h2>
+<p>الألف الفارقة ألفٌ زائدة تُكتب بعد <span class="yellow">واو الجماعة</span> في أفعال معيّنة، ولا تُنطق.</p>
+<div class="example">الطلاب كتبوا الدرسَ.</div>
+<p>نكتب الألف بعد الواو في «كتبوا»، لكنها لا تُنطق عند القراءة.</p>
+<div class="note">سُمّيت فارقة لأنها تساعد على التمييز بين واو الجماعة والواو الأصلية في الفعل.</div>
+</section>
+
+<section class="slide">
+<h2>أين تُكتب الألف الفارقة؟</h2>
+<div class="cards">
+<div class="card"><h3>1. الفعل الماضي</h3><p>إذا اتصلت به واو الجماعة: <span class="yellow">نجحوا، لعبوا، سافروا</span>.</p></div>
+<div class="card"><h3>2. فعل الأمر</h3><p>إذا اتصلت به واو الجماعة: <span class="yellow">اكتبوا، اجتهدوا، انتبهوا</span>.</p></div>
+<div class="card"><h3>3. المضارع المنصوب أو المجزوم</h3><p>إذا اتصلت به واو الجماعة: <span class="yellow">لن يهملوا، لم يقصّروا</span>.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<h2>أمثلة مع الإعراب المبسّط</h2>
+<div class="cards">
+<div class="card"><h3>ماضٍ</h3><div class="example">اللاعبون فازوا.</div><p>«فازوا»: فعل ماضٍ اتصلت به واو الجماعة، وبعدها ألف فارقة.</p></div>
+<div class="card"><h3>أمر</h3><div class="example">حافظوا على النظام.</div><p>«حافظوا»: فعل أمر اتصلت به واو الجماعة، وبعدها ألف فارقة.</p></div>
+<div class="card"><h3>مضارع مجزوم</h3><div class="example">لم يتأخروا.</div><p>«يتأخروا»: فعل مضارع مجزوم، وحُذفت النون لأنه من الأفعال الخمسة، وبعد واو الجماعة ألف فارقة.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<h2>متى لا نكتب الألف الفارقة؟</h2>
+<div class="cards">
+<div class="card"><h3>إذا كانت الواو أصلية</h3><div class="example">هو يدعو ربَّه.<br>الجوُّ يسمو.</div><p>الواو هنا من أصل الفعل، وليست واو جماعة؛ لذلك لا نضيف ألفًا.</p></div>
+<div class="card"><h3>إذا كانت الواو في اسم</h3><div class="example">معلمو المدرسةِ مخلصون.</div><p>الواو هنا علامة جمع المذكر السالم في اسم «معلمون»، وليست واو الجماعة في فعل.</p></div>
+</div>
+<div class="note">انتبه: لا تخلط بين «يدعو» (فعل مفرد) و«يدعون» أو «دعوا» (فعل اتصلت به واو الجماعة في صيغة مختلفة).</div>
+</section>
+
+<section class="slide">
+<h2>كيف أميّز واو الجماعة؟</h2>
+<p>اسأل نفسك: هل الكلمة فعل يدلّ على جماعة قاموا بالفعل؟</p>
+<div class="cards">
+<div class="card"><h3 class="green">واو الجماعة</h3><div class="example">الطلاب حضروا.</div><p>الواو تدل على جماعة الطلاب، وتُكتب بعدها الألف الفارقة.</p></div>
+<div class="card"><h3 class="pink">واو أصلية</h3><div class="example">الطالب يدعو.</div><p>الواو من بنية الفعل «دعا – يدعو»، ولا تدل على جماعة.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<h2>تدريب 1: اختر الكتابة الصحيحة</h2>
+<div class="qa">
+<div class="question">الأصدقاء (لعبو – لعبوا) في الحديقة.</div>
+<div class="prompt">فكّر في الإجابة، ثم اضغط «إظهار الإجابة».</div>
+<div class="answer">الصحيح: <span class="yellow">لعبوا</span>؛ لأن الواو واو الجماعة في فعل ماضٍ، وتُكتب بعدها الألف الفارقة.</div>
+</div>
+</section>
+
+<section class="slide">
+<h2>تدريب 2: هل نكتب ألفًا فارقة؟</h2>
+<div class="qa">
+<div class="question">في جملة «المؤمن يدعو إلى الخير»؛ هل نكتب ألفًا بعد الواو؟ ولماذا؟</div>
+<div class="prompt">حاول الإجابة قبل إظهار الحل.</div>
+<div class="answer">لا. في «يدعو» الواو أصلية من الفعل «دعا – يدعو»، وليست واو الجماعة.</div>
+</div>
+</section>
+
+<section class="slide">
+<h2>تدريب 3: صحّح الخطأ</h2>
+<div class="qa">
+<div class="question">«لن يهملو الطلاب واجباتهم» — ما التصحيح؟</div>
+<div class="prompt">فكّر في موضع الألف.</div>
+<div class="answer">الصحيح: <span class="yellow">لن يهملوا الطلاب واجباتهم.</span><br>لأن «يهملوا» فعل مضارع منصوب بـ«لن»، واتصلت به واو الجماعة.</div>
+</div>
+</section>
+
+<section class="slide">
+<h2>خلاصة الدرس</h2>
+<div class="cards">
+<div class="card"><h3>تُكتب</h3><p>بعد واو الجماعة في الماضي والأمر والمضارع المنصوب أو المجزوم: كتبوا، اكتبوا، لن يكتبوا، لم يكتبوا.</p></div>
+<div class="card"><h3>لا تُكتب</h3><p>بعد الواو الأصلية في الفعل: يدعو، يرجو؛ ولا بعد واو جمع المذكر السالم في الأسماء: معلمو المدرسة.</p></div>
+<div class="card"><h3>تذكّر</h3><p>الألف الفارقة تُكتب ولا تُنطق، ووجودها مرتبط بواو الجماعة لا بكل واو في نهاية الكلمة.</p></div>
+</div>
+<p class="lead cyan">شكرًا لحسن استماعكم</p>
+</section>
+</main>
+<div class="hud" id="status">جاهز — استخدم الأسهم للتنقّل</div>
+<div class="number" id="number">1 / 10</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<script>
+(() => {
+ const slides = [...document.querySelectorAll('.slide')];
+ const number = document.getElementById('number');
+ const bar = document.getElementById('bar');
+ const status = document.getElementById('status');
+ let index = 0;
+ let answerShown = false;
+ function render() {
+   slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+   const answer = slides[index].querySelector('.answer');
+   const prompt = slides[index].querySelector('.prompt');
+   if (answer) answer.classList.remove('revealed');
+   if (prompt) prompt.style.display = 'block';
+   answerShown = false;
+   number.textContent = `${index + 1} / ${slides.length}`;
+   bar.style.width = `${((index + 1) / slides.length) * 100}%`;
+   status.textContent = 'جاهز — استخدم الأسهم للتنقّل';
+ }
+ function next() {
+   const answer = slides[index].querySelector('.answer');
+   const prompt = slides[index].querySelector('.prompt');
+   if (answer && !answerShown) {
+     answer.classList.add('revealed');
+     if (prompt) prompt.style.display = 'none';
+     answerShown = true;
+     status.textContent = 'ظهرت الإجابة — اضغط للمتابعة';
+     return;
+   }
+   if (index < slides.length - 1) { index++; render(); }
+ }
+ function prev() {
+   const answer = slides[index].querySelector('.answer');
+   const prompt = slides[index].querySelector('.prompt');
+   if (answer && answerShown) {
+     answer.classList.remove('revealed');
+     if (prompt) prompt.style.display = 'block';
+     answerShown = false;
+     return;
+   }
+   if (index > 0) { index--; render(); }
+ }
+ document.getElementById('next').addEventListener('click', next);
+ document.getElementById('prev').addEventListener('click', prev);
+ document.addEventListener('keydown', e => {
+   if (['ArrowRight','ArrowDown',' ','Enter','PageDown'].includes(e.key)) { e.preventDefault(); next(); }
+   else if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+ });
+ document.getElementById('presentation').addEventListener('click', e => {
+   if (e.target.closest('button')) return;
+   next();
+ });
+ render();
+})();
+</script>
+</body>
+</html>
